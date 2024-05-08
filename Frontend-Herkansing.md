@@ -63,6 +63,7 @@ De data die ik heb binnengekregen kan ik nu verwerken op de pagina. Als voorbeel
 
 
 ## Web API implementeren 
+### Notification API
 Ik heb geprobeerd om een [Notification API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API) te gebruiken zodat er push notification verstuurd kunenn worden naar de gebruiker, maar dat is helaas niet gelukt. Om de stappen te volgen van de API zijn er 3 functies. 
 1. Maak een Serviceworker aan 
 2. Vraag om toestemming bij de gebruiker
@@ -101,4 +102,29 @@ function sendNotification() {
 	}
 }
 ```
+### LazyLoad met IntersectionObserver
+[Intersection Observer](https://blog.logrocket.com/lazy-loading-using-the-intersection-observer-api/) is een JavaScript API die het mogelijk maakt om het in- en uit het zicht komen van elementen binnen een viewport te observeren. Wanneer dit wordt gecombineerd met Lazy Loading van afbeeldingen, kunnen afbeeldingen pas worden geladen op het moment dat ze binnen het zichtbare gedeelte van de pagina komen. Dit verbetert de prestaties van de pagina doordat alleen de afbeeldingen die daadwerkelijk worden bekeken, worden geladen, waardoor de laadtijd van de pagina wordt verkort en de gebruikerservaring wordt verbeterd.
+
+``` js
+document.addEventListener('DOMContentLoaded', () => {
+	if ('IntersectionObserver' in window) {
+		let lazyBackgroundObserver = new IntersectionObserver((entries, observer) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.remove('fallback')
+					lazyBackgroundObserver.unobserve(entry.target)
+				}
+			})
+		})
+
+		lazyBackgrounds.forEach(lazyBackground => {
+			lazyBackgroundObserver.observe(lazyBackground)
+		})
+	}
+})
+```
+
+Ik verwissel de foto's die moeten ingeladen worden met een Placeholder Image, en zorg er pas voor dat ze laden als ze het scherm inkomen. Dat zorgt ervoor dat als je 20/30 games moet inladen dat niet alles in een keer ingeladen moet worden. 
+
+
 

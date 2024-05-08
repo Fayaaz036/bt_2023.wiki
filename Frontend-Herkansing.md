@@ -7,6 +7,7 @@ Na de laatste zit met Danny heb ik een lijstje gemaakt met aandachtspunten die i
 ## * Data API werkend krijgen
 Voor de herkansing heb ik de opdracht gekregen om mijn Data API die expired was werkend te krijgen, helaas is die API offline gehaald en kon ik die niet meer gebruiken. Daarom heb ik gekozen om zelf een Data API te maken. Hierin heb ik de data staan die ik wil laten inladen op mijn pagina. 
 
+### Data op Github
 ```json 
 {
     "ID": 1,
@@ -20,6 +21,8 @@ Voor de herkansing heb ik de opdracht gekregen om mijn Data API die expired was 
 ```
 
 Deze data haal ik binnen naar de server door middel van een Fetch request. Deze haalt de data op en zorgt ervoor dat de opgehaalde data door word gegeven aan de webpagina. 
+
+### Collect de data
 
 ```js
 try {
@@ -38,4 +41,18 @@ try {
 			}
 ```
 
+### Verwerk de data
+De data die ik heb binnengekregen kan ik nu verwerken op de pagina. Als voorbeeld heb ik de voorpagina gepakt met de games uit de Github Data API. 
 
+``` html 
+<div>
+        <% articles.forEach(function(article) { %>
+                <a class="albumCard" id="albumcard" href="/<%= article.ID %>" target="_blank">
+                        <div class="albumImage lazy-background fallback" style="background-image: url('<%= article.GameImage %>')"></div>
+                        <div>
+                                <p><%= article.Title %></p>
+                        </div>
+                </a>
+        <% }); %>
+</div>
+```

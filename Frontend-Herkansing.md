@@ -5,6 +5,9 @@ Na de laatste zit met Danny heb ik een lijstje gemaakt met aandachtspunten die i
 
 
 ## * Data API werkend krijgen
+De API die ik in eerste instantie heb gebruikt: [Video Game News API](https://rapidapi.com/JpBongiovanni/api/video-game-news/details)
+Helaas is die API de lucht uit gegaan, en heb ik en fallback gemaakt. Ik heb mijn eigen Data API in Github gezet, en ik ben daarmee verder gegaan.
+
 Voor de herkansing heb ik de opdracht gekregen om mijn Data API die expired was werkend te krijgen, helaas is die API offline gehaald en kon ik die niet meer gebruiken. Daarom heb ik gekozen om zelf een Data API te maken. Hierin heb ik de data staan die ik wil laten inladen op mijn pagina. 
 ### Data op Github
 
@@ -57,3 +60,45 @@ De data die ik heb binnengekregen kan ik nu verwerken op de pagina. Als voorbeel
         <% }); %>
 </div>
 ```
+
+
+## Web API implementeren 
+Ik heb geprobeerd om een [Notification API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API) te gebruiken zodat er push notification verstuurd kunenn worden naar de gebruiker, maar dat is helaas niet gelukt. Om de stappen te volgen van de API zijn er 3 functies. 
+1. Maak een Serviceworker aan 
+2. Vraag om toestemming bij de gebruiker
+3. Stuur de pushmelding
+
+Ik heb geprobeerd deze API werkend te krijgen, de eerste 2 stappen lukken, en zie ik goed terug in de console, maar de laatste stap wilt maar niet lukken. 
+
+``` js
+// Registreer de service worker
+if ('serviceWorker' in navigator) {
+	window.addEventListener('load', () => {
+		navigator.serviceWorker.register('js//service-worker.js')
+			.then(registration => {
+				console.log('Service worker registered:', registration);
+			})
+			.catch(error => {
+				console.error('Service worker registration failed:', error);
+			});
+	});
+}
+
+// Vraag toestemming voor meldingen
+Notification.requestPermission().then(permission => {
+	if (permission === 'granted') {
+		console.log('Toestemming voor meldingen ontvangen');
+	}
+});
+
+// Stuur een pushmelding
+function sendNotification() {
+	if (Notification.permission === 'granted') {
+		navigator.serviceWorker.ready.then(registration => {
+			registration.showNotification('Hallo van Notifications API!');
+
+		});
+	}
+}
+```
+

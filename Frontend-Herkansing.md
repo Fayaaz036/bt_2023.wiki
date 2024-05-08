@@ -6,8 +6,8 @@ Na de laatste zit met Danny heb ik een lijstje gemaakt met aandachtspunten die i
 
 ## * Data API werkend krijgen
 Voor de herkansing heb ik de opdracht gekregen om mijn Data API die expired was werkend te krijgen, helaas is die API offline gehaald en kon ik die niet meer gebruiken. Daarom heb ik gekozen om zelf een Data API te maken. Hierin heb ik de data staan die ik wil laten inladen op mijn pagina. 
-
 ### Data op Github
+
 ```json 
 {
     "ID": 1,
@@ -20,9 +20,10 @@ Voor de herkansing heb ik de opdracht gekregen om mijn Data API die expired was 
   },
 ```
 
+### Collect de data
+
 Deze data haal ik binnen naar de server door middel van een Fetch request. Deze haalt de data op en zorgt ervoor dat de opgehaalde data door word gegeven aan de webpagina. 
 
-### Collect de data
 
 ```js
 try {
